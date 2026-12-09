@@ -28729,7 +28729,7 @@
                                     "name": "ISO8601DateTime",
                                     "ofType": null
                                 },
-                                "defaultValue": "\"2025-11-10T21:21:39Z\""
+                                "defaultValue": "\"2025-11-30T17:53:46Z\""
                             },
                             {
                                 "name": "until",
@@ -28739,7 +28739,7 @@
                                     "name": "ISO8601DateTime",
                                     "ofType": null
                                 },
-                                "defaultValue": "\"2026-11-10T21:21:39+00:00\""
+                                "defaultValue": "\"2026-11-30T17:53:46+00:00\""
                             },
                             {
                                 "name": "orderBy",
@@ -30598,7 +30598,7 @@
                                     "name": "ISO8601DateTime",
                                     "ofType": null
                                 },
-                                "defaultValue": "\"2025-11-10T21:21:39Z\""
+                                "defaultValue": "\"2025-11-30T17:53:46Z\""
                             },
                             {
                                 "name": "until",
@@ -30608,7 +30608,7 @@
                                     "name": "ISO8601DateTime",
                                     "ofType": null
                                 },
-                                "defaultValue": "\"2026-11-10T21:21:39+00:00\""
+                                "defaultValue": "\"2026-11-30T17:53:46+00:00\""
                             },
                             {
                                 "name": "orderBy",
@@ -38393,6 +38393,12 @@
                         "description": null,
                         "isDeprecated": false,
                         "deprecationReason": null
+                    },
+                    {
+                        "name": "COMPLETED_AT",
+                        "description": null,
+                        "isDeprecated": false,
+                        "deprecationReason": null
                     }
                 ],
                 "possibleTypes": null
@@ -40207,11 +40213,23 @@
                     },
                     {
                         "name": "hours",
-                        "description": "Hours",
+                        "description": "Hours, whole part only. Use hoursDecimal for tenths.",
                         "args": [],
                         "type": {
                             "kind": "SCALAR",
                             "name": "Int",
+                            "ofType": null
+                        },
+                        "isDeprecated": false,
+                        "deprecationReason": null
+                    },
+                    {
+                        "name": "hoursDecimal",
+                        "description": "Hours with one decimal place, for example 1234.5",
+                        "args": [],
+                        "type": {
+                            "kind": "SCALAR",
+                            "name": "Float",
                             "ofType": null
                         },
                         "isDeprecated": false,
@@ -42322,6 +42340,16 @@
                         "type": {
                             "kind": "SCALAR",
                             "name": "Int",
+                            "ofType": null
+                        },
+                        "defaultValue": null
+                    },
+                    {
+                        "name": "hoursDecimal",
+                        "description": "Hours with one decimal place. Writes the same meter as hours and keeps the tenths; wins over hours when both are sent. Omit to leave unchanged; null clears.",
+                        "type": {
+                            "kind": "SCALAR",
+                            "name": "Float",
                             "ofType": null
                         },
                         "defaultValue": null
